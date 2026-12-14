@@ -120,7 +120,9 @@ jupyterhub:
       # 2026-12-11: ECR-direct; default tag bumped v1.7.0->v1.7.1 (v1.7.0 was never
       # pushed to ECR and class files pin v1.7.1 anyway; keep this in sync there)
       name: '395703310923.dkr.ecr.us-west-2.amazonaws.com/cjkeist/jupyterlab-k8s-hub'
-      tag: "v1.7.1"
+      # 2026-12-14: v1.7.2 security-refresh image (py3.12/trixie base, pinned
+      # deps; kubespawner 7.0.0 parity with prod). Build: docker_images jh-k8s-hubv121.
+      tag: "v1.7.2"
     # 5/22/22: https://github.com/jupyterhub/zero-to-jupyterhub-k8s/commit/0e023689bdff196eb3f4e7d83e95d21174b53bf1
     containerSecurityContext:
       runAsUser: 0
