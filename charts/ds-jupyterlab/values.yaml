@@ -56,8 +56,10 @@ jupyterhub:
     image:
       # 2026-12-11: ECR-direct + modernized. Old default (cjkeist/jupyterlab-ubuntu-nvidia-scipy:v1.3.3)
       # was dead upstream (404 on Docker Hub) — every hub overrides this key anyway.
-      name: '395703310923.dkr.ecr.us-west-2.amazonaws.com/cjkeist/jupyterlab-ubuntu-base-scipy-rjulia'
-      tag: 'v1.2.1'
+      # 2026-12-16: namespace cjkeist/->dsosu/ (old namespace deleted from ECR);
+      # v1.2.2 security-rebuild singleuser (scan 113->32 findings, 10->1 CRITICAL).
+      name: '395703310923.dkr.ecr.us-west-2.amazonaws.com/dsosu/jupyterlab-ubuntu-base-scipy-rjulia'
+      tag: 'v1.2.2'
     defaultUrl: "/lab/tree/{username}"
     cmd: ["start-singleuser.sh", "--allow-root"]  # don't think I need this? 
     storage:
@@ -119,7 +121,7 @@ jupyterhub:
     image:
       # 2026-12-11: ECR-direct; default tag bumped v1.7.0->v1.7.1 (v1.7.0 was never
       # pushed to ECR and class files pin v1.7.1 anyway; keep this in sync there)
-      name: '395703310923.dkr.ecr.us-west-2.amazonaws.com/cjkeist/jupyterlab-k8s-hub'
+      name: '395703310923.dkr.ecr.us-west-2.amazonaws.com/dsosu/jupyterlab-k8s-hub'  # 2026-12-16: cjkeist/ namespace renamed -> dsosu/
       # 2026-12-14: v1.7.3 security-refresh image (py3.12/trixie base, pinned
       # deps; kubespawner 7.0.0 parity; idle-culler 2.1.0 — 1.2.1 imports the
       # removed distutils and dies silently as a managed service).
